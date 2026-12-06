@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 CONFIGS = Path(__file__).resolve().parent / "configs"
-GROUPS = ("hammerspoon", "karabiner", "handy", "forel", "zsh")
+GROUPS = ("hammerspoon", "karabiner", "handy", "forel", "zsh", "zed")
 HOME = Path.home().resolve()
 FOREL_DOMAIN = "com.lab421.forel"
 

@@ -1,0 +1,27 @@
+[
+  {
+    "label": "Go: тесты по изменениям",
+    "command": "python3 \"$HOME/.config/zed/go-test-changed.py\"",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Go: тесты по изменениям с -race",
+    "command": "python3 \"$HOME/.config/zed/go-test-changed.py\" test --race",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Go: линт по изменениям (go vet)",
+    "command": "python3 \"$HOME/.config/zed/go-test-changed.py\" vet",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Go: тесты изменений и зависимых пакетов",
+    "command": "python3 \"$HOME/.config/zed/go-test-changed.py\" test-dependents",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Go: проверить форматирование изменений",
+    "command": "python3 \"$HOME/.config/zed/go-test-changed.py\" format",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]
