@@ -82,8 +82,8 @@ def main():
             exists = target.exists()
             if args.replace or args.all or (args.changed and not matches):
                 pending.append((group, source, relative, target, contents, exists))
-            elif not args.changed:
-                status = "совпадает" if matches else ("отличается" if exists else "отсутствует")
+            elif not matches:
+                status = "отличается" if exists else "отсутствует"
                 print(f"{group}: {status} — ~/{relative}")
             has_changes |= not matches
 

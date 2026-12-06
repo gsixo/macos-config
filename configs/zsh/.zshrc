@@ -125,15 +125,17 @@ plugins=(
 ZSH_COLORIZE_CHROMA_FORMATTER=terminal256
 
 gfeat() {
-  git commit -m "👨‍🍳 feat: ${@:2}"
+  [[ ${1:-} == - ]] && shift
+  git commit -m "👨‍🍳 feat: $*"
 }
-s
+
 chgod() {
   chmod 777 $1
 }
 
 gfix() {
-  git commit -m "🐛 fix: ${@:2}"
+  [[ ${1:-} == - ]] && shift
+  git commit -m "🐛 fix: $*"
 }
 
 gstyle() {

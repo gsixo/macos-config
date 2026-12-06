@@ -1,0 +1,90 @@
+#!/bin/bash
+set -euo pipefail
+
+usage() {
+    printf 'Использование: %s [--dry-run]\n' "${0##*/}"
+    printf '%s\n' 'Установить приложения и зависимости для конфигов macOS. Требуется Homebrew.'
+}
+
+dry_run=false
+case "${1:-}" in
+    -h|--help) usage; exit 0 ;;
+    --dry-run) dry_run=true; shift ;;
+esac
+if [[ $# -ne 0 ]]; then
+    usage >&2
+    exit 2
+fi
+
+if [[ "$(uname -s)" != Darwin ]]; then
+    printf '%s\n' 'Этот скрипт предназначен для macOS.' >&2
+    exit 1
+fi
+
+if ! command -v brew >/dev/null; then
+    export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+fi
+if ! command -v brew >/dev/null; then
+    printf '%s\n' 'Сначала установите Homebrew с https://brew.sh/ и повторите запуск.' >&2
+    exit 1
+fi
+
+run() {
+    if "$dry_run"; then
+        printf '%q ' "$@"
+        printf '\n'
+    else
+        "$@"
+    fi
+}
+
+export HOMEBREW_NO_AUTO_UPDATE=1
+installed_formulae=$(brew list --formula)
+installed_casks=$(brew list --cask)
+
+install_cask() {
+    local cask=$1 app=$2
+    if [[ -d "/Applications/$app.app" || -d "$HOME/Applications/$app.app" ]] ||
+        grep -Fxq -- "${cask##*/}" <<< "$installed_casks"; then
+        return
+    fi
+    run brew install --cask "$cask"
+}
+
+install_formula() {
+    local formula=$1
+    if ! grep -Fxq -- "${formula##*/}" <<< "$installed_formulae"; then
+        run brew install --formula "$formula"
+    fi
+}
+
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null; then
+    install_formula python
+fi
+if ! command -v go >/dev/null; then
+    install_formula go
+fi
+if ! command -v autojump >/dev/null && [[ ! -x "$HOME/.autojump/bin/autojump" ]]; then
+    install_formula autojump
+fi
+
+for formula in git chroma kubernetes-cli postgresql@17 blueutil smudge/smudge/nightlight; do
+    install_formula "$formula"
+done
+
+install_cask hammerspoon Hammerspoon
+install_cask karabiner-elements Karabiner-Elements
+install_cask handy Handy
+install_cask lab421/tap/forel Forel
+install_cask zed Zed
+install_cask brave-browser 'Brave Browser'
+install_cask obsidian Obsidian
+
+oh_my_zsh="$HOME/.oh-my-zsh"
+if [[ ! -f "$oh_my_zsh/oh-my-zsh.sh" ]]; then
+    run git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$oh_my_zsh"
+fi
+
+if ! "$dry_run"; then
+    printf '%s\n' 'Приложения и зависимости готовы. Для установки настроек запустите ./sync-configs --changed.'
+fi
