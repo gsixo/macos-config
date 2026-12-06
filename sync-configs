@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import os
+import plistlib
+import shutil
+import stat
+import subprocess
+import tempfile
+from pathlib import Path
+
+CONFIGS = Path(__file__).resolve().parent / "configs"
+GROUPS = ("hammerspoon", "karabiner", "handy", "forel", "zsh")
+HOME = Path.home().resolve()
+FOREL_DOMAIN = "com.lab421.forel"
+
+
+def config_contents(group, source, target):
+    desired = source.read_bytes()
+    if not target.exists():
+        return desired, False
+    current = target.read_bytes()
+    if group == "handy":
+        desired_settings = json.loads(desired)
+        current_settings = json.loads(current)
+        desired_settings["settings"]["post_process_api_keys"] = current_settings["settings"].get(
+            "post_process_api_keys", {}
+        )
+        return (json.dumps(desired_settings, ensure_ascii=False, indent=2) + "\n").encode(), (
+            desired_settings == current_settings
+        )
+    if group == "forel":
+        return desired, plistlib.loads(desired) == plistlib.loads(current)
+    return desired, desired == current
+
+
+def install(group, source, target, contents):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+        staged = Path(temp) / target.name
+        staged.write_bytes(contents)
+        if group == "forel":
+            subprocess.run(["defaults", "import", FOREL_DOMAIN, str(staged)], check=True)
+            return
+        if target.exists():
+            staged.chmod(stat.S_IMODE(target.stat().st_mode))
+        else:
+            staged.chmod(0o600 | (source.stat().st_mode & 0o100))
+        os.replace(staged, target)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Сравнить или установить конфиги из репозитория.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check", action="store_true", help="показать состояние файлов (по умолчанию)")
+    modes.add_argument("--replace", action="store_true", help="заменить явно перечисленные конфиги")
+    modes.add_argument("--all", action="store_true", help="заменить все конфиги")
+    modes.add_argument("--changed", action="store_true", help="установить отсутствующие и отличающиеся файлы")
+    parser.add_argument("groups", nargs="*", metavar="CONFIG", help=", ".join(GROUPS))
+    args = parser.parse_args()
+    unknown = set(args.groups) - set(GROUPS)
+    if unknown:
+        parser.error(f"неизвестные конфиги: {', '.join(sorted(unknown))}")
+    if args.replace and not args.groups:
+        parser.error("--replace требует список конфигов")
+    if args.all and args.groups:
+        parser.error("--all применяется без списка конфигов")
+
+    pending = []
+    has_changes = False
+    for group in dict.fromkeys(args.groups or GROUPS):
+        group_root = CONFIGS / group
+        sources = sorted(path for path in group_root.rglob("*") if path.is_file())
+        if not sources:
+            raise OSError(f"нет файлов конфигурации для {group}")
+        for source in sources:
+            relative = source.relative_to(group_root)
+            target = HOME / relative
+            if not target.resolve().is_relative_to(HOME) or target.is_symlink():
+                raise OSError(f"недопустимый путь назначения: {target}")
+            contents, matches = config_contents(group, source, target)
+            exists = target.exists()
+            if args.replace or args.all or (args.changed and not matches):
+                pending.append((group, source, relative, target, contents, exists))
+            elif not args.changed:
+                status = "совпадает" if matches else ("отличается" if exists else "отсутствует")
+                print(f"{group}: {status} — ~/{relative}")
+            has_changes |= not matches
+
+    backups = [item for item in pending if item[-1]]
+    if backups:
+        backup = Path(tempfile.mkdtemp(prefix=".macos-config-backup-", dir=HOME))
+        print(f"Резервная копия: {backup}", flush=True)
+        for _, _, relative, target, _, _ in backups:
+            saved = backup / relative
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(target, saved)
+    for group, source, relative, target, contents, _ in pending:
+        install(group, source, target, contents)
+        print(f"{group}: установлен — ~/{relative}")
+    if args.changed and not pending:
+        print("Все выбранные файлы совпадают.")
+    return int(has_changes and not (args.replace or args.all or args.changed))
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        raise SystemExit(f"Ошибка: {error}") from None

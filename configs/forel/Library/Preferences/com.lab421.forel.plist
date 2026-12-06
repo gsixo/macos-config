@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSNavPanelExpandedSizeForOpenMode</key>
+	<string>{880, 448}</string>
+	<key>NSOSPLastRootDirectory</key>
+	<data>
+	Ym9va+QCAAAAAAUQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+	AAAAAAAAAAAAAAAAAMQBAAAEAAAAAwMAAAAAACAFAAAAAQEAAFVzZXJzAAAAEwAAAAEB
+	AAB2bGFkaW1pcnN0YWJyb3Zza2lqAAkAAAABAQAARG9jdW1lbnRzAAAACwAAAAEBAABz
+	Y3JlZW5zaG90cwAQAAAAAQYAABAAAAAgAAAAPAAAAFAAAAAIAAAABAMAAABIAAAAAAAA
+	CAAAAAQDAABRlQQAAAAAAAgAAAAEAwAAgpUEAAAAAAAIAAAABAMAAD6cCwAAAAAAEAAA
+	AAEGAAB8AAAAjAAAAJwAAACsAAAACAAAAAAEAABByAuEw2qazxgAAAABAgAAAgAAAAAA
+	AAAPAAAAAAAAAAAAAAAAAAAAAAAAAAEFAAAIAAAABAMAAAIAAAAAAAAABAAAAAMDAAD1
+	AQAACAAAAAEJAABmaWxlOi8vLwwAAAABAQAATWFjaW50b3NoIEhECAAAAAQDAAAAUIEY
+	cwAAAAgAAAAABAAAQce1H+wAAAAkAAAAAQEAAEMwM0I1MDk1LTlFRTAtNEE4Ni05NkU3
+	LTI1M0VBRTg3QTExMhgAAAABAgAAgQAAAAEAAADvEwAAAQAAAAAAAAAAAAAAAQAAAAEB
+	AAAvAAAA2AAAAP7///8BAAAAAAAAABEAAAAEEAAAZAAAAAAAAAAFEAAAvAAAAAAAAAAQ
+	EAAA5AAAAAAAAABAEAAA1AAAAAAAAAACIAAAuAEAAAAAAAAFIAAAKAEAAAAAAAAQIAAA
+	OAEAAAAAAAARIAAAbAEAAAAAAAASIAAATAEAAAAAAAATIAAAXAEAAAAAAAAgIAAAmAEA
+	AAAAAAAwIAAABAEAAAAAAAABwAAADAEAAAAAAAARwAAAIAAAAAAAAAASwAAAHAEAAAAA
+	AAAB0AAABAEAAAAAAAAQ0AAABAAAAAAAAAA=
+	</data>
+	<key>NSSplitView Subview Frames SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;ForelApp.ContentView, SwiftUI._EnvironmentKeyWritingModifier&lt;Swift.Optional&lt;ForelApp.AppModel&gt;&gt;&gt;, SwiftUI._EnvironmentKeyWritingModifier&lt;Swift.Optional&lt;ForelApp.UpdaterManager&gt;&gt;&gt;, SwiftUI._FlexFrameLayout&gt;, SwiftUI._AppearanceActionModifier&gt;-1-AppWindow-1, SidebarNavigationSplitView</key>
+	<array>
+		<string>0.000000, 0.000000, 258.000000, 620.000000, NO, NO</string>
+		<string>0.000000, 0.000000, 960.000000, 620.000000, NO, NO</string>
+	</array>
+	<key>NSSplitView Subview Frames SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;ForelApp.ContentView, SwiftUI._EnvironmentKeyWritingModifier&lt;Swift.Optional&lt;ForelApp.AppModel&gt;&gt;&gt;, SwiftUI._EnvironmentKeyWritingModifier&lt;Swift.Optional&lt;ForelApp.UpdaterManager&gt;&gt;&gt;, SwiftUI._FlexFrameLayout&gt;, SwiftUI._AppearanceActionModifier&gt;-1-AppWindow-2, SidebarNavigationSplitView</key>
+	<array>
+		<string>0.000000, 0.000000, 258.000000, 620.000000, NO, NO</string>
+		<string>0.000000, 0.000000, 960.000000, 620.000000, NO, NO</string>
+	</array>
+	<key>NSWindow Frame SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;SwiftUI.ModifiedContent&lt;ForelApp.ContentView, SwiftUI._EnvironmentKeyWritingModifier&lt;Swift.Optional&lt;ForelApp.AppModel&gt;&gt;&gt;, SwiftUI._EnvironmentKeyWritingModifier&lt;Swift.Optional&lt;ForelApp.UpdaterManager&gt;&gt;&gt;, SwiftUI._FlexFrameLayout&gt;, SwiftUI._AppearanceActionModifier&gt;-1-AppWindow-1</key>
+	<string>2400 1249 960 620 1920 1015 1920 1050 </string>
+	<key>NSWindow Frame com_apple_SwiftUI_Settings_window</key>
+	<string>660 392 600 472 0 0 1920 1205 </string>
+</dict>
+</plist>
