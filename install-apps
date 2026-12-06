@@ -76,6 +76,7 @@ install_cask hammerspoon Hammerspoon
 install_cask karabiner-elements Karabiner-Elements
 install_cask handy Handy
 install_cask lab421/tap/forel Forel
+install_cask flickbar/tap/flickbar Flickbar
 install_cask zed Zed
 install_cask brave-browser 'Brave Browser'
 install_cask obsidian Obsidian

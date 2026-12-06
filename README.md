@@ -10,7 +10,7 @@
 ./install-apps
 ```
 
-Скрипт устанавливает Hammerspoon, Karabiner-Elements, Handy, Forel, Zed, Brave и Obsidian, а также Oh My Zsh и утилиты, на которые ссылаются конфиги. Terminal и Finder входят в macOS. Уже установленные пакеты и приложения пропускаются. Для Python 3.9+, Go и autojump учитываются и установки вне Homebrew. `./install-apps --dry-run` показывает команды для недостающих пакетов.
+Скрипт устанавливает Hammerspoon, Karabiner-Elements, Handy, Forel, Flickbar, Zed, Brave и Obsidian, а также Oh My Zsh и утилиты, на которые ссылаются конфиги. Terminal и Finder входят в macOS. Уже установленные пакеты и приложения пропускаются. Для Python 3.9+, Go и autojump учитываются и установки вне Homebrew. `./install-apps --dry-run` показывает команды для недостающих пакетов.
 
 После установки запусти `./sync-configs --changed`. Системные разрешения выдай при первом запуске приложений, а модель распознавания загрузи в Handy. Для восстановления автоматизаций Forel используй [инструкцию по переносу базы](CHEATSHEET.md#forel). В конфигурациях Night Shift, Battery Guard и PostgreSQL используются пути стандартного Homebrew на Apple Silicon (`/opt/homebrew`). На Intel Mac проверь эти пути перед применением конфигов.
 
