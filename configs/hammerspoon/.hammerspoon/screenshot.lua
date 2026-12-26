@@ -2,7 +2,7 @@ local event = hs.eventtap.event
 local cornerFraction = 0.18
 local touchMaxAgeSeconds = 0.15
 local lastTouch
-local firstClickWasInCorner = false
+local firstClickCorner
 local captureTask
 local screenshot = {}
 
@@ -18,13 +18,23 @@ screenshot.listener = hs.eventtap.new({event.types.gesture, event.types.leftMous
 
     local touch = lastTouch
     lastTouch = nil
-    local inCorner = touch and hs.timer.absoluteTime() / 1e9 - touch.timestamp <= touchMaxAgeSeconds
-        and touch.normalizedPosition.x <= cornerFraction and touch.normalizedPosition.y <= cornerFraction
-    local clickCount = input:getProperty(event.properties.mouseEventClickState)
-    local doubleClickInCorner = clickCount == 2 and firstClickWasInCorner and inCorner
-    firstClickWasInCorner = clickCount == 1 and inCorner
+    local corner
+    if touch and hs.timer.absoluteTime() / 1e9 - touch.timestamp <= touchMaxAgeSeconds then
+        local position = touch.normalizedPosition
+        if position.x >= 1 - cornerFraction and position.y >= 1 - cornerFraction then
+            corner = "topRight"
+        elseif position.x <= cornerFraction and position.y <= cornerFraction then
+            corner = "bottomLeft"
+        end
+    end
 
-    if doubleClickInCorner and not captureTask then
+    local clickCount = input:getProperty(event.properties.mouseEventClickState)
+    local doubleClickCorner = clickCount == 2 and firstClickCorner == corner and corner
+    firstClickCorner = clickCount == 1 and corner or nil
+
+    if doubleClickCorner == "topRight" then
+        hs.urlevent.openURL("trex://capture")
+    elseif doubleClickCorner == "bottomLeft" and not captureTask then
         captureTask = hs.task.new("/usr/sbin/screencapture", function()
             captureTask = nil
         end, {"-i", "-c"})

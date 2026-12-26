@@ -69,6 +69,7 @@ for formula in git chroma kubernetes-cli postgresql@17 blueutil smudge/smudge/ni
 done
 
 install_cask hammerspoon Hammerspoon
+install_cask trex TRex
 install_cask karabiner-elements Karabiner-Elements
 install_cask handy Handy
 install_cask lab421/tap/forel Forel
